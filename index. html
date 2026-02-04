@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #fff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h1 {
+    z-index: 2;
+  }
+
+  /* Boutons */
+  #buttons {
+    z-index: 2;
+    margin-top: 20px;
+  }
+
+  #yes {
+    background: #4CAF50;
+    color: white;
+    font-size: 22px;
+    padding: 20px 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  #no {
+    background: #e74c3c;
+    color: white;
+    font-size: 18px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: absolute;
+  }
+
+  /* Chat */
+  .cat {
+    position: absolute;
+    font-size: 40px;
+    animation: jump 1.5s infinite alternate;
+    opacity: 0.8;
+  }
+
+  @keyframes jump {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-40px);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💕</h1>
+
+<div id="buttons">
+  <button id="yes" onclick="yesClick()">Yes 💘</button>
+  <button id="no" onclick="noClick()">But I might die 😢</button>
+</div>
+
+<script>
+  let yesSize = 22;
+
+  // Bouton Non qui fuit + Oui qui grossit
+  function noClick() {
+    yesSize += 10;
+    document.getElementById("yes").style.fontSize = yesSize + "px";
+
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 100);
+
+    const noBtn = document.getElementById("no");
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  function yesClick() {
+    alert("YAAAY 💘 You are my Valentine 😍🐱");
+  }
+
+  // Générer des chats qui sautent partout
+  function createCat() {
+    const cat = document.createElement("div");
+    cat.className = "cat";
+    cat.innerText = "🐱";
+
+    cat.style.left = Math.random() * window.innerWidth + "px";
+    cat.style.top = Math.random() * window.innerHeight + "px";
+
+    document.body.appendChild(cat);
+
+    setTimeout(() => {
+      cat.remove();
+    }, 5000);
+  }
+
+  setInterval(createCat, 500);
+</script>
+
+</body>
+</html>
